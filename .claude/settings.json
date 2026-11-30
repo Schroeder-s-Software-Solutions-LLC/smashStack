@@ -1,14 +1,16 @@
 {
-  "extraKnownMarketplaces": {
-    "sss-tools": {
-      "source": {
-        "source": "github",
-        "repo": "schroederssoftwaresolutionsllc/sssBrain"
-      },
-      "autoUpdate": true
-    }
-  },
-  "enabledPlugins": {
-    "sss-brain@sss-tools": true
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"$CLAUDE_PROJECT_DIR/.sss-brain/standards.md\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }
