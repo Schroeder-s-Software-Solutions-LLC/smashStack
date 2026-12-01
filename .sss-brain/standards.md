@@ -70,6 +70,7 @@ The brain lives in every project: `.sss-brain/` (standards, lessons, templates) 
 - New and changed logic gets tests: models, parsers, services, rules, quotas, entitlement and ad gating, game rules. Every bug fix gets a test that fails without it.
 - Tests use the fakes from the services container, real-data fixtures, and no network. They pass in any time zone.
 - UI that must work on phones and desktops is tested at several widths. Long audits and perf tests run separately from the main suite.
+- Run the tester agent's quick pass (`test-gate` skill) after each build step, and its release pass before any deploy, publish or merge that deploys. When work spans agents (UX, builder, tester), follow the `sss-team` skill.
 - FlutterFlow-generated pages don't need tests; custom code does. Report tests as passing only after running them.
 
 ## Git and docs
