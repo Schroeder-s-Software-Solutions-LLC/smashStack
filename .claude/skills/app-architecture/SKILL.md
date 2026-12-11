@@ -1,6 +1,6 @@
 ---
 name: app-architecture
-description: How SSS structures hand-written Flutter apps and their Firebase backends (services container, fakes, features, config flags, Cloud Functions, Firestore rules), modeled on mtgArenaCoach. Use when adding or restructuring a feature, screen, service, Cloud Function, Firestore collection, or config flag in a non-FlutterFlow SSS app.
+description: How SSS structures hand-written Flutter apps, React/Vite web apps, and their Firebase backends (services container, fakes, features, config flags, Cloud Functions, Firestore rules), modeled on mtgArenaCoach. Use when adding or restructuring a feature, screen, service, Cloud Function, Firestore collection, or config flag in a non-FlutterFlow SSS app.
 ---
 
 # App Architecture Skill

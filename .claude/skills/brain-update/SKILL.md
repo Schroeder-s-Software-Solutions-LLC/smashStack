@@ -7,8 +7,8 @@ description: Add or change a team standard, brain skill, or template in sss-brai
 
 ## Objective
 Turn a lesson or correction into a clear team standard or skill step that
-reaches every SSS project. There is no review step: once it is pushed and
-the brain-sync skill runs, it goes live for the whole team.
+reaches the team. Once it is merged in sssBrain, each project gets it when
+someone working on that project updates its brain (decision 0004).
 
 For a lesson (something learned, looked up when relevant), use the
 sss-lessons skill instead. Use this skill for rules every session must
@@ -16,8 +16,8 @@ follow and for changes to brain skills or templates.
 
 ## Where to edit
 - **In an SSS project** (it has `.sss-brain/`): edit the brain's files
-  right there. After the push, the brain-sync skill sends it to sssBrain
-  and copies it to every project.
+  right there. After the push, the brain-sync skill sends it to sssBrain;
+  other projects pick it up when someone working on them updates.
   - Rule every session follows → `.sss-brain/standards.md`, in the matching section.
   - Step in a workflow → that brain skill's `.claude/skills/<skill>/SKILL.md`
     (brain skills are listed in `.sss-brain/manifest.txt`).
@@ -35,14 +35,17 @@ follow and for changes to brain skills or templates.
    contradicts an existing rule, show the user both and ask which wins.
 3. **Write it.** One line where possible, as a plain statement of how the team
    works, with a short example if it prevents misreading. Keep the file's style.
-4. **Check the size limit.** `standards.md` must stay under 9,500 characters
-   (Claude Code cuts session-start context at 10,000). If it would go over,
-   move situational detail into a skill or lesson and keep a one-line pointer.
+4. **Pay for it.** `standards.md` must stay under 9,500 characters (Claude
+   Code cuts session-start context at 10,000), and every brain file has a
+   budget (`scripts/test-brain-size.sh` in sssBrain). When you add a line,
+   look for one to cut in the same file: a rule no longer true, said twice,
+   or covered by a test or a hook. Delete the lesson a new standard replaces.
+   Don't raise a budget to make room; say why in the commit if you must.
 5. **Commit it with the change that taught it**, or on its own as
    `Brain: <short summary>`. Push as the project normally does.
 6. **Report.** Show the user the line that was added or changed. Offer to run the
-   brain-sync skill now so it reaches every SSS project; each session picks it
-   up when it starts. Apply it yourself for the rest of
+   brain-sync skill now so it reaches sssBrain; other projects pick it up when
+   someone working on them updates. Apply it yourself for the rest of
    this session.
 
 ## Constraints

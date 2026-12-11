@@ -73,6 +73,9 @@ try {
       const errors = []
       page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
       page.on('pageerror', (e) => errors.push(e.message))
+      // The console only says "404"; name the file that failed to load.
+      page.on('response', (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`))
+      page.on('requestfailed', (r) => errors.push(`${r.failure()?.errorText ?? 'failed'} ${r.url()}`))
       await page.goto(`http://localhost:${port}/${route}`, { waitUntil: 'load' })
       await page.waitForTimeout(400)
       const [scrollWidth, inner] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth])
