@@ -3,22 +3,24 @@
 Schroeder's Software Solutions builds Flutter apps (iOS, Android, web, and
 desktop) on Firebase, with RevenueCat for purchases and AdMob for ads.
 Older apps started in FlutterFlow; new hand-written apps follow mtgArenaCoach
-(see the app-architecture skill). Web-only projects (React, Vite) keep the same
-intent; see the `web-*` lessons. A project's own CLAUDE.md overrides this.
+(app-architecture skill). Web projects (React, Vite) keep the same intent; see
+the `web-*` lessons. A project's own CLAUDE.md overrides this.
 
 ## Working approach
 - Read the project's CLAUDE.md, docs/ARCHITECTURE.md if present, and the code being changed first.
+- Before a task, check the work board for overlap; post Started, status changes and the end there (work-board skill; it also posts to Discord).
 - Ask first when a wrong guess would be costly; otherwise make a reasonable call and state it.
 - Match existing patterns. Make the smallest change that solves the problem.
-- Call out new dependencies, public API changes, and file deletions.
-- Finish with: what changed, how it was verified (or that it wasn't), and risks.
-- Commit and push when the user asks for a change; when it's done, open a pull request and merge it yourself once its checks pass (see Git).
+- Size the work and its checks to the ask: "remove the switch" removes the switch, not the feature behind it or nearby copy. Report anything else you noticed; don't do it. Wide sweeps (removing a capability, related cleanup, full screenshot sets, contrast audits) need an overnight or sweep request.
+- Before listing a step as the user's to-do, check it's really needed (code, live behavior, what's configured); if it can't be checked, call it a check, not a task.
+- Finish with what changed, how it was verified (or that it wasn't), risks, and any new dependency, public API change or deleted file, in a few lines.
+- Delegation-first: the main session coordinates (talks with the user, briefs agents, up to 4 at once, reviews, and alone merges, deploys and runs brain-sync) and builds small changes itself. One change per agent and per pull request, so each ships alone. The `sss-team` skill has the roles and the order; run it without asking between steps and report at the end.
 
 ## Growing the team brain
-The brain lives in every project: `.sss-brain/` (standards, lessons, templates) and the skills listed in `.sss-brain/manifest.txt`. GitHub Actions is off, so brain edits don't spread on their own: right after any push that changes brain files, offer to run the brain-sync skill without being asked.
-- Before finishing any change that will be pushed, ask: did this teach something reusable across SSS projects (a pitfall, root cause, fix, pattern, store or Firebase gotcha, better workflow)? Most changes don't; then do nothing.
-- If it did, record it without asking: it's part of finishing the change. Use the sss-lessons skill to update the matching lesson or add one under `.sss-brain/lessons/`, put it in the same commit, and mention it in your summary. A user correcting your approach in a way that applies beyond this task counts too.
-- A rule every session must follow goes in `.sss-brain/standards.md` (keep it under 9,500 characters); a workflow step goes in that brain skill. Use the brain-update skill for these.
+The brain lives in every project: `.sss-brain/` (standards, team taste in `preferences.md`, lessons, templates), the skills in `.sss-brain/manifest.txt` and the agents in `.sss-brain/agents.txt`. A project's copy is updated only when someone working on it wants it (brain-sync skill). Never change another project's code, branches or pull requests unless someone working on it asks.
+- Before pushing a change, ask: did it teach something reusable across SSS projects (a pitfall, a root cause, a user correction that applies beyond the task)? Most changes don't; then do nothing.
+- If it did, record it in the same commit without asking (sss-lessons skill) and mention it in your summary. A rule every session must follow goes in `.sss-brain/standards.md`, a workflow step in its brain skill (brain-update skill).
+- The brain gets better, not bigger: update or merge into what's there before adding, and delete a lesson once a standard or skill step says the same.
 - Never put secrets, keys, customer data, personal information, or large code excerpts in the brain. Don't edit generated files (`lessons/INDEX.md`, `.sss-brain/README.md`).
 
 ## FlutterFlow projects
@@ -64,23 +66,22 @@ The brain lives in every project: `.sss-brain/` (standards, lessons, templates) 
 - iOS minimum 15.0, identical in the Podfile, `project.pbxproj`, and `AppFrameworkInfo.plist`.
 - Android: current AGP, Gradle, and Kotlin (`compilerOptions`), latest required target SDK, release signing from `key.properties`, no unused permissions.
 - CI (GitHub Actions) pins the Flutter version and runs analyze and tests on pull requests; pushes to `main` deploy rules, functions, and hosting. Expensive builds (macOS, Windows, long audits) run on demand.
-- Use the release-prep skill before every store submission.
+- Run the release-prep skill before every store submission.
 
 ## Testing
 - New and changed logic gets tests: models, parsers, services, rules, quotas, entitlement and ad gating, game rules. Every bug fix gets a test that fails without it.
 - Tests use the fakes from the services container, real-data fixtures, and no network. They pass in any time zone.
 - UI that must work on phones and desktops is tested at several widths. Long audits and perf tests run separately from the main suite.
-- Run the tester agent's quick pass (`test-gate` skill) after each build step, and its release pass before any deploy, publish or merge that deploys. When work spans agents (UX, builder, tester), follow the `sss-team` skill.
+- Checks match the change (`test-gate` skill): the touched tests while working, the full suite once before the push, the release pass before a deploy. A text or docs change needs no screenshot set or audit.
+- Never judge a run through a pipe (`npm test | grep` hides a failure): write the output to a file, check the exit code, then grep the file.
 - FlutterFlow-generated pages don't need tests; custom code does. Report tests as passing only after running them.
 
 ## Git and docs
 - `main` stays releasable; work on `feature/…`, `fix/…`, or `chore/…` branches.
-- One logical change per commit. Message: the area, then what changed in user-visible terms, e.g. "Ladders: both players confirm a manual result before it counts". No vague or repeated messages ("fixing CI/CD").
+- One logical change per commit. Message: the area, then what changed in user-visible terms, e.g. "Ladders: both players confirm a manual result before it counts".
 - Pull requests say what changed, why, and how it was tested on each platform. Run the code-review skill first.
-- Claude merges its own pull requests, brain sync included, without waiting for the user, but only after tests, the build and any CI on the pull request pass (and the tester's release pass where a merge deploys). A failing check leaves it open, with the reason in the summary.
-- Keep README (folders, quick start), docs/ARCHITECTURE.md (data model), and the deployment checklist current with the change.
-
-## sss-brain skills
-app-architecture, code-review, debugging, write-tests, new-project,
-release-prep, sss-lessons, brain-update, brain-sync. Run one with `/<name>` (or
-`/sss-brain:<name>` where the brain is installed as a plugin).
+- No Claude attribution in commits or pull requests: no `Co-Authored-By: Claude`, `Claude-Session` or "Generated with Claude Code" lines (owner's rule, 2026-12-04).
+- Claude merges its own pull requests (in the project being worked on and in sssBrain) without waiting for the user, but only after tests, the build and any CI on the pull request pass (and the release pass where a merge deploys; brain-sync says when CI is optional). A failing check leaves it open, with the reason in the summary.
+- Merge with the plain command on its own, pinned to the head: `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=merge -f sha=<head sha>` (no pipes, `--jq` or `&&`: the permission allowlist matches only that form). Then `git merge-base --is-ancestor <commit> origin/main` for each commit. Never ask the user to merge; if it's refused, say why.
+- After a merge, don't wait on the deploy unless the next step or the user needs it live now; for docs, notes and brain pushes never. Say it's on its way and check once later if it matters.
+- Keep README, docs/ARCHITECTURE.md (data model) and the deployment checklist current with the change.

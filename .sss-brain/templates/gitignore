@@ -41,7 +41,7 @@ build/
 **/ios/**/DerivedData/
 
 # Cloud Functions
-**/functions/node_modules/
+**/functions/node_modules
 **/functions/lib/
 .firebase/
 

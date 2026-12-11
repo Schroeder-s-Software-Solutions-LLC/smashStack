@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Set up a new SSS Flutter app repository (FlutterFlow export or hand-written) with team standards, the sss-brain settings, Firebase, signing, ads config, and docs. Use when starting a new project or app.
+description: Set up a new SSS app repository (Flutter, FlutterFlow export, or React/Vite web) with team standards, the sss-brain settings, Firebase, signing, ads config, and docs. Use when starting a new project or app.
 ---
 
 # New Project Skill
@@ -29,7 +29,7 @@ in an SSS project, or `plugins/sss-brain/templates/` in sssBrain.
    `USE_EMULATORS` flags.
 3. **Add team files** from the templates folder:
    - Brain: add the repo and its default branch to `projects.txt` in sssBrain
-     and push. The brain-sync skill then copies the brain into the project
+     and push, then run the brain-sync skill for this project, which copies the brain in
      (standards hook, skills, lessons, and the workflow that sends lessons back).
      Until then, `claude-settings.json` → `.claude/settings.json` loads it as a plugin.
      A personal or test repo that should not send brain edits back can run
@@ -56,6 +56,7 @@ in an SSS project, or `plugins/sss-brain/templates/` in sssBrain.
    `deploy.yml` on push to `main` (rules, indexes, functions, hosting) using a
    deploy service account stored as a GitHub secret. macOS/Windows builds and
    long audits on demand only. fastlane lanes for TestFlight and Play internal.
+   Set up the work board too (work-board skill, step 3).
 8. **Docs:** README (folder table, quick start including offline and emulator
    runs), `docs/ARCHITECTURE.md` (data model, who writes what),
    `docs/DEPLOYMENT_CHECKLIST.md` (console and account steps), and store copy,

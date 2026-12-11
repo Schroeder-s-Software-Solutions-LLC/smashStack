@@ -14,7 +14,7 @@ output is mockups people can open side by side, plus a recommendation.
 1. **Brief, in five lines:** who it's for, what they should feel, what the
    screen must do, constraints (brand colors, platform, WUBRG or other fixed
    colors, accessibility), and references the user already gave. Ask the
-   conductor for anything missing instead of guessing a brand.
+   coordinator for anything missing instead of guessing a brand.
 2. **Find candidates (6-10):** the user's references first, then:
    - Firecrawl search (`mcp__Firecrawl__firecrawl_search`) across galleries
      (awwwards, dribbble, siteinspire, godly, land-book, mobbin for apps),
@@ -30,10 +30,12 @@ output is mockups people can open side by side, plus a recommendation.
 5. **Mock up 2-3 themes** as static pages in `mockups/<yyyy-mm-dd>-<topic>/`,
    one HTML file per theme, all with the **same real content** so only the
    look differs:
-   - Landing and marketing pages: build on the taste-skill kit and run its gate.
-     App screens (dashboards, lists, settings): plain HTML and CSS with tokens
-     at the top and the project's own fonts; the taste-skill gate is built for
-     landing pages, not app screens.
+   - Landing and marketing pages: follow Taste Engine's `taste-director`
+     playbook (`BRAND.json` from cited references, `lookup_slop` per section,
+     its ship gate; lesson `web-landing-pages-taste-engine`). App screens
+     (dashboards, lists, settings): plain HTML and CSS with tokens at the top
+     and the project's own fonts; the playbook is built for marketing pages,
+     not app screens.
    - Use the project's real screens as content (a dashboard, a list, a detail).
    - Color: muted base plus one or two accents; check text contrast (4.5:1).
      Run the dataviz validator on any color pair that carries data (win and
@@ -48,11 +50,14 @@ output is mockups people can open side by side, plus a recommendation.
 7. **Comparison page** `mockups/<…>/index.html`: one card per theme with its
    1440 image (and the 390 image beside it), name, one-line feel, palette
    swatches, and a link to the live mockup; then the recommendation. This is the
-   page the conductor publishes for the user.
+   page the coordinator publishes for the user.
 8. **Review before handing back:** run the `impeccable` skill's critique on each
    mockup when it's installed (it covers app UI and dashboards, not only
    landing pages), and fix what it flags that fits the brief.
-9. **Compare and recommend** (report below).
+9. **Compare and recommend** (report below), ranked by `.sss-brain/preferences.md`.
+10. **After the pick (a separate spec brief):** write `spec.md` beside the mockups (tokens, components,
+    states, widths, motion notes, files it touches) so the builder can start
+    without asking.
 
 ## Report
 ```
@@ -66,5 +71,5 @@ Recommendation: <theme> because <reason tied to the brief>
 Files: mockups/<…>/index.html (comparison page with every theme's image), a.html, b.html, c.html, screenshots
 Gaps: <anything you couldn't do and what tool would have done it>
 ```
-Publishing, sharing and picking are the conductor's and the user's: don't
+Publishing, sharing and picking are the coordinator's and the user's: don't
 publish pages or change the product.

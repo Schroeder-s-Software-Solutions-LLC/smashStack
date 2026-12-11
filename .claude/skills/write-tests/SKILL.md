@@ -1,6 +1,6 @@
 ---
 name: write-tests
-description: Add or improve tests in an SSS Flutter app or its Cloud Functions and Firestore rules. Use when asked to write tests, increase coverage, add a regression test for a bug, or test rules or functions.
+description: Add or improve tests in an SSS app (Flutter, or React/Vite web where the same rules apply), its Cloud Functions or Firestore rules. Use when asked to write tests, increase coverage, add a regression test for a bug, or test rules or functions.
 ---
 
 # Write Tests Skill
@@ -32,6 +32,8 @@ where a bug would hurt most.
    - Functions: `vitest` in `functions/test/unit`; rules with
      `@firebase/rules-unit-testing` in `functions/test/rules`, run through the
      Firestore emulator.
+   - Web (React/Vite): Vitest and Testing Library on the fakes from the
+     services container; the `testing-*` lessons list the jsdom and Vitest traps.
    - Adding a test package to a project that doesn't use it yet needs the user's OK.
 4. **Write the tests.** One behavior per test, named as a sentence about the
    behavior. Cover empty, null, boundary, and invalid inputs.
@@ -41,7 +43,9 @@ where a bug would hurt most.
 6. **Keep the main suite fast.** Long audits and timing/perf tests go in
    their own files, skipped or run separately in CI.
 7. **Run them** (`flutter test`, `npm test`, `npm run test:rules:emulator`). For a
-   regression test, confirm it fails without the fix.
+   regression test, confirm it fails without the fix. While working, run the
+   touched files; run the whole suite once at the end, and read its exit code,
+   not a piped summary.
 8. **Report** what is now covered and the riskiest areas still untested.
 
 ## Constraints
