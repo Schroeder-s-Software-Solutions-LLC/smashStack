@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Session-start note: is this project's copy of the SSS brain behind sssBrain?
-# Projects pull brain changes only when someone working on them wants them
-# (sssBrain decision 0004), so this only informs; it never changes anything.
+# When it is, the session updates this project's copy first, without asking
+# (sssBrain decision 0008); this script only reports, it never changes anything.
 # Also warns when a brain agent listed in agents.txt is missing from .claude/agents.
 # Silent when the copy is current, complete, or sssBrain can't be reached.
 # SSS_BRAIN_LATEST overrides the lookup (tests).
@@ -36,7 +36,7 @@ case "$latest" in [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*) ;; 
 case "$latest" in "$have"*) exit 0 ;; esac
 echo
 echo "SSS brain: this project's copy is at \`${have:0:7}\`; sssBrain main is at \`${latest:0:7}\`."
-echo "Newer standards, lessons, skills or agents exist. Update this project's brain"
-echo "(the brain-sync skill, for this project only) only if the person working here"
-echo "wants it; mention it once, and don't update other projects."
+echo "Before the person's task, update this project's brain with the brain-sync skill,"
+echo "without asking (decision 0008): this project only, never other projects. Say in"
+echo "one line that you're doing it, and what came in once it's merged."
 exit 0

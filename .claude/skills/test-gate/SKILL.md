@@ -11,21 +11,24 @@ fewest checks that can do that. Every check reports its command and result;
 "looks fine" is not a result.
 
 ## Rules
-- Read-only: run tests and checks, never edit code or tests to make them pass.
+- Read-only: never edit code or tests to make them pass.
 - Judge a step by its own exit code, never through a pipe:
   `npm test > /tmp/test.log 2>&1; echo "exit $?"`, then grep the file for
   totals and failures (standards, Testing). Nothing is
   pushed on a run that wasn't exit 0.
-- The full suite runs once per change, at the end. A pass already reported at
-  this exact commit counts; don't run it again.
+- The full suite runs once per change, at the end; a pass already reported at
+  this exact commit counts.
 - A check that can't run (missing SDK, tool or credential) is reported as
   BLOCKED with what's missing, never as passed.
+- **Actions out of minutes** (jobs not started: "payments have failed or your
+  spending limit needs to be increased"): don't wait or retry. Run the checks
+  here (Flutter: `flutter-on-demand.sh`), deploy from here or the owner's machine
+  via Remote Control (`firebase-cli-login-in-cloud-sessions.md`), merge on those.
 
 ## Size the pass
-Run what the diff can break, nothing more. A sweep (every route, every theme,
-every known failure) is for large or risky releases and for sweep requests.
-The project's own map (what each folder needs, what to skip) is in the
-tester's notebook, `docs/agents/tester.md`, and wins over this table.
+Run what the diff can break, nothing more; sweeps (every route, theme and known
+failure) are for large or risky releases and sweep requests. The project's map
+in the tester's notebook, `docs/agents/tester.md`, wins over this table.
 | The diff | Checks |
 |---|---|
 | Docs, notes, lessons, brain files | Read it back; no suite, no waiting on CI or deploys |
@@ -83,9 +86,8 @@ tester's notebook, `docs/agents/tester.md`, and wins over this table.
 | Firestore rules | evaluation limit with real-size documents | `app-architecture`, `write-tests` |
 | AI prompt or context | one question from outside the page's context (another format, no deck), asked of the live function | none yet |
 
-Lessons live in `.sss-brain/lessons/` (index: `INDEX.md`). A failure seen
-twice gets a row here; a row whose check has become a standard or an automated
-test points there and its lesson is deleted.
+Lessons: `.sss-brain/lessons/INDEX.md`. A failure seen twice gets a row; once
+its check is a standard or automated test, the row points there and the lesson goes.
 
 ## Report
 ```
@@ -97,8 +99,7 @@ Test gate: <quick|release> pass on <what> — PASS | FAIL | BLOCKED
 Next: <what the builder should fix first>
 Sizing: caught <checks that found something> · unneeded <checks that ran without need> · map: <row to add or change, or "no change">
 ```
-One line per check; no output dumps beyond the failing lines. The coordinator
-writes the Sizing line's map change to the notebook.
-For a **new** failure (no matching lesson), include a drafted lesson in the
-`sss-lessons` format (title, topic, Problem, Fix, Why, Seen in). The coordinator
-writes it to `.sss-brain/lessons/`; don't write files yourself.
+One line per check; no output beyond the failing lines. The coordinator writes
+the map change to the notebook.
+For a **new** failure, draft a lesson in the `sss-lessons` format; the
+coordinator writes it to `.sss-brain/lessons/`.

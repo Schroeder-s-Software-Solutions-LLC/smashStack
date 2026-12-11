@@ -1,12 +1,12 @@
 # sss-brain
 
 The SSS team brain, copied from
-[sssBrain](https://github.com/schroederssoftwaresolutionsllc/sssBrain) (commit `c950bf9`).
+[sssBrain](https://github.com/schroederssoftwaresolutionsllc/sssBrain) (commit `462d565`).
 Claude Code loads `standards.md` at the start of every session, and the skills
 listed in `manifest.txt` are in `.claude/skills/`.
 
 Edits to `standards.md`, `preferences.md`, `lessons/`, `templates/`, the brain skills and agents
 go back to sssBrain with the brain-sync skill. Newer brain versions reach this
-project only when someone working on it wants them: the session-start note says
-when this copy is behind (sssBrain decision 0004).
+project when someone starts a session here: the session-start note says when
+this copy is behind, and the session updates it first (sssBrain decision 0008).
 `lessons/INDEX.md` and this README are generated; don't edit them.
