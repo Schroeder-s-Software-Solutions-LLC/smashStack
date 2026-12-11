@@ -1,23 +1,23 @@
 ---
 name: brain-sync
-description: Update the SSS brain (standards, team taste, lessons, brain skills, agents, templates) in the one project someone is working on, and send that project's brain edits back to sssBrain. Use when the session-start note says this project's brain copy is behind sssBrain and the person wants the update, when the person asks to update or sync the brain here, or when a project has no .sss-brain/ folder and the person wants one. Never updates other projects.
+description: Update the SSS brain (standards, team taste, lessons, brain skills, agents, templates) in the one project someone is working on, and send that project's brain edits back to sssBrain. Use at session start when the note says this project's brain copy is behind sssBrain (run it without asking), when the person asks to update or sync the brain here, or when a project has no .sss-brain/ folder and the person wants one. Never updates other projects.
 ---
 
 # Brain Sync Skill
 
 ## Objective
-Projects pull brain changes; nothing pushes them (sssBrain decision 0004).
-A project gets the newer brain only when the person working on it wants it,
-and this skill updates **that project only**. Every other project stays as it
-is until someone works on it and asks.
+Nothing pushes brain changes out (sssBrain decision 0004). Instead, a session
+in a project whose copy is behind updates it first, without asking (decision
+0008). This skill updates **that project only**: every other project stays as
+it is until someone starts a session there.
 
-## When to offer it
-- The session-start note says this project's copy is behind sssBrain: mention
-  it once, in a line, with what changed if you can tell (new lessons, skills,
-  agents). Update only if the person says yes.
+## When to run it
+- The session-start note says this project's copy is behind sssBrain: run it
+  before the person's task, without asking. Say so in one line. If sssBrain
+  can't be attached (step 1) or a step stops, say so and go on with the task.
 - The person asks to update or sync the brain in this project.
 - This project has no `.sss-brain/` and the person wants the brain here.
-Never offer or run it for a project nobody here is working on.
+Never run it for a project nobody here is working on.
 
 ## Process
 1. **Get sssBrain.** In a cloud session, attach

@@ -17,7 +17,7 @@ the `web-*` lessons. A project's own CLAUDE.md overrides this.
 - Delegation-first: the main session coordinates (talks with the user, briefs agents, up to 4 at once, reviews, and alone merges, deploys and runs brain-sync) and builds small changes itself. One change per agent and per pull request, so each ships alone. The `sss-team` skill has the roles and the order; run it without asking between steps and report at the end.
 
 ## Growing the team brain
-The brain lives in every project: `.sss-brain/` (standards, team taste in `preferences.md`, lessons, templates), the skills in `.sss-brain/manifest.txt` and the agents in `.sss-brain/agents.txt`. A project's copy is updated only when someone working on it wants it (brain-sync skill). Never change another project's code, branches or pull requests unless someone working on it asks.
+The brain lives in every project: `.sss-brain/` (standards, team taste in `preferences.md`, lessons, templates), the skills in `.sss-brain/manifest.txt` and the agents in `.sss-brain/agents.txt`. A copy behind sssBrain is synced at session start without asking (brain-sync skill). Never change another project's code, branches or pull requests unless someone working on it asks.
 - Before pushing a change, ask: did it teach something reusable across SSS projects (a pitfall, a root cause, a user correction that applies beyond the task)? Most changes don't; then do nothing.
 - If it did, record it in the same commit without asking (sss-lessons skill) and mention it in your summary. A rule every session must follow goes in `.sss-brain/standards.md`, a workflow step in its brain skill (brain-update skill).
 - The brain gets better, not bigger: update or merge into what's there before adding, and delete a lesson once a standard or skill step says the same.
@@ -65,7 +65,7 @@ The brain lives in every project: `.sss-brain/` (standards, team taste in `prefe
 - Version is `major.minor.patch+build`; the build number rises for every store upload; bumps are their own commit.
 - iOS minimum 15.0, identical in the Podfile, `project.pbxproj`, and `AppFrameworkInfo.plist`.
 - Android: current AGP, Gradle, and Kotlin (`compilerOptions`), latest required target SDK, release signing from `key.properties`, no unused permissions.
-- CI (GitHub Actions) pins the Flutter version and runs analyze and tests on pull requests; pushes to `main` deploy rules, functions, and hosting. Expensive builds (macOS, Windows, long audits) run on demand.
+- CI (GitHub Actions) pins the Flutter version and runs analyze and tests on pull requests; pushes to `main` deploy rules, functions, and hosting. Expensive builds (macOS, Windows, long audits) run on demand. If Actions stop on a billing or spending limit, skip them: run those checks, builds and deploys locally (test-gate).
 - Run the release-prep skill before every store submission.
 
 ## Testing
@@ -73,7 +73,7 @@ The brain lives in every project: `.sss-brain/` (standards, team taste in `prefe
 - Tests use the fakes from the services container, real-data fixtures, and no network. They pass in any time zone.
 - UI that must work on phones and desktops is tested at several widths. Long audits and perf tests run separately from the main suite.
 - Checks match the change (`test-gate` skill): the touched tests while working, the full suite once before the push, the release pass before a deploy. A text or docs change needs no screenshot set or audit.
-- Never judge a run through a pipe (`npm test | grep` hides a failure): write the output to a file, check the exit code, then grep the file.
+- Never judge a run through a pipe: write the output to a file, check the exit code, then grep it.
 - FlutterFlow-generated pages don't need tests; custom code does. Report tests as passing only after running them.
 
 ## Git and docs
@@ -81,7 +81,7 @@ The brain lives in every project: `.sss-brain/` (standards, team taste in `prefe
 - One logical change per commit. Message: the area, then what changed in user-visible terms, e.g. "Ladders: both players confirm a manual result before it counts".
 - Pull requests say what changed, why, and how it was tested on each platform. Run the code-review skill first.
 - No Claude attribution in commits or pull requests: no `Co-Authored-By: Claude`, `Claude-Session` or "Generated with Claude Code" lines (owner's rule, 2026-12-04).
-- Claude merges its own pull requests (in the project being worked on and in sssBrain) without waiting for the user, but only after tests, the build and any CI on the pull request pass (and the release pass where a merge deploys; brain-sync says when CI is optional). A failing check leaves it open, with the reason in the summary.
+- Claude merges its own pull requests (in the project being worked on and in sssBrain) without waiting for the user, but only after tests, the build and any CI on the pull request (or its local run) pass (and the release pass where a merge deploys; brain-sync says when CI is optional). A failing check leaves it open, with the reason in the summary.
 - Merge with the plain command on its own, pinned to the head: `gh api -X PUT repos/{owner}/{repo}/pulls/{n}/merge -f merge_method=merge -f sha=<head sha>` (no pipes, `--jq` or `&&`: the permission allowlist matches only that form). Then `git merge-base --is-ancestor <commit> origin/main` for each commit. Never ask the user to merge; if it's refused, say why.
-- After a merge, don't wait on the deploy unless the next step or the user needs it live now; for docs, notes and brain pushes never. Say it's on its way and check once later if it matters.
+- After a merge, don't wait on the deploy unless the next step or the user needs it live now; say it's on its way.
 - Keep README, docs/ARCHITECTURE.md (data model) and the deployment checklist current with the change.

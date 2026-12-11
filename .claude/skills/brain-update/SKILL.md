@@ -8,7 +8,7 @@ description: Add or change a team standard, brain skill, or template in sss-brai
 ## Objective
 Turn a lesson or correction into a clear team standard or skill step that
 reaches the team. Once it is merged in sssBrain, each project gets it when
-someone working on that project updates its brain (decision 0004).
+someone starts a session there; that session updates its brain first (decision 0008).
 
 For a lesson (something learned, looked up when relevant), use the
 sss-lessons skill instead. Use this skill for rules every session must
