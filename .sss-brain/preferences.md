@@ -26,7 +26,7 @@ not rules that CLAUDE.md already states.
 - Design from tokens: per-item colors get their own variable, never a reused
   global one (`code-review`, Web/React).
 - Landing and marketing pages go through Taste Engine (`taste-director`,
-  `lookup_slop`, its ship gate; lesson `web-landing-pages-taste-engine`); app
+  `lookup_slop`, its ship gate; see `ux-research`); app
   UI goes through Impeccable.
 - Motion has a purpose (feedback, orientation, continuity), is quick, and
   honours reduced motion.

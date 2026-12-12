@@ -71,14 +71,14 @@ in the tester's notebook, `docs/agents/tester.md`, wins over this table.
 |---|---|---|
 | Any shell step | exit code read per step, output to a file, never judged through a pipe | standards (Testing) |
 | Tests with dates | fixed clock, UTC dates, passes in another `TZ` | standards (Testing) |
-| Test runner | the suite's own exit code is 0, not only "N passed"; no stray `*.test.*` scripts | `testing-selftests-outside-runner-globs.md` |
-| Web layout | web-check at 320/390; hidden tables wrapped in a hidden div; a new item in a crowded bar readable at 320 | `web-hidden-table-stretches-page.md`, `web-crowded-bar-items-get-squeezed.md` |
-| Web CSS | new class names grepped first; pages sharing names screenshotted | `web-css-class-names-collide.md` |
+| Test runner | the suite's own exit code is 0, not only "N passed"; no plain Node script named `*.test.*` (Vitest or Jest load it as an empty suite and fail; name it `*.selftest.mjs`) | this row |
+| Web layout | web-check at 320/390 (it sees page overflow only); a screen-reader-only table inside a visually hidden div (the class can't shrink a table); a new item in a crowded bar has `flex-shrink: 0` and its text measured at 320 and 390 | this row |
+| Web CSS | all CSS is global: new class names prefixed with the feature and grepped first; a shared base class restyled only under a feature scope | this row |
 | Web color | only when a text color or the surface behind text changes: measured in both themes on each surface (4.5:1 small text) | `web-contrast-both-themes-both-surfaces.md` |
 | Vitest config | a test that reads CSS isn't vacuous: with `css: false`, `?raw` CSS imports are empty | `testing-vitest-css-raw-empty.md` |
 | Web hosting | hash routes, relative assets, storage in try/catch, cache headers | `web-static-hosting-routes.md`, `debugging` |
 | React | no ref or state writes during render; effects clean up; services through the container | `app-architecture`, `code-review` |
-| Landing pages | Taste Engine ship gate passed; no open `lookup_slop` flags; P1/P2 brand-adherence fixes done when matching a brand | `web-landing-pages-taste-engine.md` |
+| Landing pages | Taste Engine ship gate passed; no open `lookup_slop` flags; P1/P2 brand-adherence fixes done when matching a brand | `ux-research` |
 | Flutter | data loaded before screens read it; explicit Firebase options; copied query maps; no exact package pins | standards (Flutter, Dependencies), `debugging` |
 | Firestore rules | evaluation limit with real-size documents | `app-architecture`, `write-tests` |
 | AI prompt or context | one question from outside the page's context (another format, no deck), asked of the live function | none yet |

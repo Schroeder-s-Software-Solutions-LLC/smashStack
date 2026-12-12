@@ -1,7 +1,7 @@
 # sss-brain
 
 The SSS team brain, copied from
-[sssBrain](https://github.com/Schroeder-s-Software-Solutions-LLC/sssBrain) (commit `94f58b3`).
+[sssBrain](https://github.com/Schroeder-s-Software-Solutions-LLC/sssBrain) (commit `89f52d6`).
 Claude Code loads `standards.md` at the start of every session, and the skills
 listed in `manifest.txt` are in `.claude/skills/`.
 

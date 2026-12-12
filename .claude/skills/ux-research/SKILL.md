@@ -32,7 +32,7 @@ output is mockups people can open side by side, plus a recommendation.
    look differs:
    - Landing and marketing pages: follow Taste Engine's `taste-director`
      playbook (`BRAND.json` from cited references, `lookup_slop` per section,
-     its ship gate; lesson `web-landing-pages-taste-engine`). App screens
+     its ship gate). App screens
      (dashboards, lists, settings): plain HTML and CSS with tokens at the top
      and the project's own fonts; the playbook is built for marketing pages,
      not app screens.

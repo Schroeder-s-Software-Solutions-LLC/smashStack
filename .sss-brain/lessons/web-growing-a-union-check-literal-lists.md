@@ -1,10 +1,10 @@
 ---
-title: When a shared union gains a value, grep for hand-written lists of it and for filters that read it from a parent object
+title: When a shared union gains a value, grep for hand-written lists of it and code that reads it from a parent record, and migrate saved data.
 topic: web
 projects: [arenaCoachLab]
 updated: 2026-12-02
 ---
-**Problem:** Adding `Timeless` and `Other` to `Format` compiled cleanly, but the Analysis filter could not pick them and still filtered by the deck's format, not the game's. Saved data also kept the old value: games were re-filed and their decks were not.
-**Fix:** After growing a union, grep for string-literal lists (`['Standard', 'Historic', ...]`), option arrays and query-string parsers, and for code that takes the value from a parent record. Keep one exported list. When saved records carry the old value, migrate every record type that holds it, idempotently, with a test on saved data.
-**Why:** The compiler checks `Record<Union, ...>` and exhaustive switches; it cannot see a plain array of some of the values or stale saved data.
-**Seen in:** arenaCoachLab PR #72 `src/core/analysis/filters.ts`, `src/core/services/deckRepository.ts` `migrate`.
+**Problem:** Adding `Timeless` and `Other` to `Format` compiled, but the Analysis filter couldn't pick them, still filtered by the deck's format, and saved decks kept the old values.
+**Fix:** Grep string lists, option arrays and query parsers, and code taking the value from a parent; keep one exported list. Migrate every saved record type idempotently, with a test on saved data.
+**Why:** The compiler checks `Record<Union, …>` and switches, not plain arrays or stored data.
+**Seen in:** arenaCoachLab #72 (`filters.ts`, `deckRepository.ts`).

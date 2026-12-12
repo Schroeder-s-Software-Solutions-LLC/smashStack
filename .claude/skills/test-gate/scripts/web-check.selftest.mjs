@@ -1,7 +1,7 @@
 // Checks web-check.mjs on two throwaway sites: one clean, one that overflows a
 // phone screen and logs a console error. Run: node web-check.selftest.mjs
 // (Named .selftest, not .test: projects that run Vitest or Jest would pick up a
-// .test file as a suite and fail on it; lessons/testing-selftests-outside-runner-globs.md.)
+// .test file as a suite and fail on it; see test-gate's Known failures.)
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
