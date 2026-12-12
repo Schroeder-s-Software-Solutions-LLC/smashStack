@@ -62,7 +62,7 @@ user asks you to fix.
       webhooks (e.g. RevenueCat) point at the deployed URL with the auth header set.
 - [ ] App Check on for functions that cost money per call, before a public launch.
 - [ ] Web hosting cache headers let users get the new build (HTML not cached long).
-- [ ] The CI deploy run on `main` is green.
+- [ ] The deploy from `main` (session or owner's machine) succeeded.
 
 ### Store setup
 - [ ] Store copy within each store's length limits; listings generated from the

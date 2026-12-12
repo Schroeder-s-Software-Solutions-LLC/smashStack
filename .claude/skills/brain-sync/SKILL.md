@@ -21,11 +21,11 @@ Never run it for a project nobody here is working on.
 
 ## Process
 1. **Get sssBrain.** In a cloud session, attach
-   `schroederssoftwaresolutionsllc/sssBrain` and clone it (read access is enough
+   `Schroeder-s-Software-Solutions-LLC/sssBrain` and clone it (read access is enough
    to update a project; push access to send edits back in step 2). If the
    session's permission check refuses the attach, don't look for a way around
    it. Ask the person to say it in their own words, for example "attach
-   schroederssoftwaresolutionsllc/sssBrain with push access", and try once more:
+   Schroeder-s-Software-Solutions-LLC/sssBrain with push access", and try once more:
    an explicit request from them is usually what the check needs. If it is
    still refused, tell them to start a new session with sssBrain added as a
    repository next to the project (the easiest way: it's attached from the
@@ -45,9 +45,8 @@ Never run it for a project nobody here is working on.
    if `.sss-brain/preferences.md` has edits sssBrain doesn't have; do step 2
    for them, then run it again.
 4. **Ship it:** commit on a working branch, open a pull request in this
-   project, and merge once its checks pass. If it changes no script or
-   workflow (`.sh`, `.yml`, a `scripts/` folder), CI is optional: merge once
-   running step 3 again changes nothing.
+   project, and merge once running step 3 again changes nothing (and, if it
+   changes a script, its tests pass here).
 5. **Report** what came in: new or changed lessons, skills, agents, standards.
 
 ## Constraints

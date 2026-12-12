@@ -42,6 +42,10 @@ Pick a short tag people say out loud (`arenacoach`, not `mtgarenacoach`).
    - `🔵 PR opened · <who> · <task> · <PR link>`
    - `✅ Merged · <who> · <task> · <PR link>`, or `✅ Done · <who> · <task>` without a PR
    - `⏸ Stopped · <who> · <task> · <why>` (dropped, replaced, or handed off)
+   - `🚀 Deployed · <what went live> · <short commit> · <session or machine>`: posted by
+     every deploy path itself (a local deploy script, a manual workflow) only
+     after the deploy succeeds, so Merged means "on main" and Deployed means
+     "live". A deploy path that doesn't post yet gets that step when you touch it.
 3. **No board yet:** create the label (`labels`, name `work-board`) and an
    issue titled "Work board: who's working on what" with that label and the
    line formats above. If the repo name isn't the name people use, add
@@ -50,6 +54,10 @@ Pick a short tag people say out loud (`arenacoach`, not `mtgarenacoach`).
    channel's webhook URL as the `DISCORD_WORK_WEBHOOK` environment variable
    in the Claude environment's settings, and `discord.com` to its allowed
    hosts. Never write the URL into a file, commit, PR, comment or memory.
+   For a deploy script on someone's computer, the variable must be in the shell
+   that runs it (an `export` in their shell profile, which they add themselves);
+   in a manual workflow it's a repository secret. Without it the deploy still runs and says
+   Discord was skipped.
 
 ## Output
 In your reply, say in one line what the check found (no overlap, or what

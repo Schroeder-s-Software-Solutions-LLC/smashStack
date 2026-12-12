@@ -28,8 +28,8 @@ down in the team brain.
 3. For a Flutter or Firebase project, also load `release-prep` for release passes;
    load `write-tests` when you need to judge whether a test really tests the behavior,
    and `dart-flutter:dart-run-static-analysis` / `dart-flutter:dart-collect-coverage`
-   for Flutter repos. Flutter checks run in CI first (`ci-checks.sh`); install the
-   SDK in-session only for a quick loop (`flutter-on-demand.sh`, see `test-gate`).
+   for Flutter repos. Flutter checks run in the session (`flutter-on-demand.sh`,
+   see `test-gate`); GitHub Actions don't run on their own.
 4. For UI changes, say in your report when the coordinator should also run the
    Impeccable reviewers (`impeccable-finish-reviewer`, `impeccable-motion-reviewer`);
    you can't call agents yourself.

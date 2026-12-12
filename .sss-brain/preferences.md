@@ -54,3 +54,7 @@ card art). The taste below adds to it.
   (user, 2026-12-02).
 - Every commit, push, pull request, merge and deploy is finished and cleaned
   up (obsolete branches and copies deleted) (user, 2026-12-02).
+- Marketing sells the coach, not another tracker: "here's what to fix", from
+  the player's own games (strategy, 2026-11-13).
+- No Wizards logos, mana symbols or names in ad text, and nothing that implies
+  Wizards endorses it; say it needs a PC or Mac (strategy, 2026-11-13).

@@ -30,11 +30,9 @@ in an SSS project, or `plugins/sss-brain/templates/` in sssBrain.
 3. **Add team files** from the templates folder:
    - Brain: add the repo and its default branch to `projects.txt` in sssBrain
      and push, then run the brain-sync skill for this project, which copies the brain in
-     (standards hook, skills, lessons, and the workflow that sends lessons back).
-     Until then, `claude-settings.json` → `.claude/settings.json` loads it as a plugin.
-     A personal or test repo that should not send brain edits back can run
-     `scripts/sync-brain.sh` once without being listed, then delete
-     `.github/workflows/sss-brain-forward.yml` and send brain fixes by pull request.
+     (standards hook, skills, lessons). Until then, `claude-settings.json` →
+     `.claude/settings.json` loads it as a plugin. A personal or test repo can
+     run `scripts/sync-brain.sh` once without being listed.
    - `CLAUDE.md` → fill in the stack, commands, and whether the project stays
      synced with FlutterFlow.
    - `gitignore` → merge into `.gitignore`.
@@ -51,11 +49,11 @@ in an SSS project, or `plugins/sss-brain/templates/` in sssBrain.
    IDs and release production IDs (empty = ads off); ATT prompt on iOS before
    ads; a `SubscriptionService` around RevenueCat with a named entitlement and
    restore purchases.
-7. **CI/CD:** GitHub Actions with the Flutter version pinned: `ci.yml` on pull
-   requests (analyze, tests, functions build/test, rules tests, web build) and
-   `deploy.yml` on push to `main` (rules, indexes, functions, hosting) using a
-   deploy service account stored as a GitHub secret. macOS/Windows builds and
-   long audits on demand only. fastlane lanes for TestFlight and Play internal.
+7. **CI/CD:** local scripts with the Flutter version pinned: a check script
+   (analyze, tests, functions build/test, rules tests, web build) and a deploy
+   script (rules, indexes, functions, hosting). Any GitHub workflow is
+   `workflow_dispatch` only (standards), e.g. macOS/Windows builds.
+   fastlane lanes for TestFlight and Play internal.
    Set up the work board too (work-board skill, step 3).
 8. **Docs:** README (folder table, quick start including offline and emulator
    runs), `docs/ARCHITECTURE.md` (data model, who writes what),
