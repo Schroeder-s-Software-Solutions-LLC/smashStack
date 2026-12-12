@@ -20,21 +20,22 @@ minutes.
 | `investigator` | Bug to root cause and a failing regression test | Tests and scratch scripts on its own `investigate/` branch (never the fix) |
 | `reviewer` | Fresh-eyes code review of a finished diff | Nothing (report only) |
 | `tester` | Release pass for large or risky releases; audits on request | Nothing (report only) |
+| `marketing` | Ads, posts and launch copy, with a plan to approve | `marketing/` |
 
-Plugin agents, when installed: `impeccable:*` finish, motion and asset agents;
-`nimble:*` researcher and analyst.
+Plugin agents, when installed: `impeccable:*` (finish, motion, assets),
+`nimble:*` (researcher, analyst).
 
 ## Size it first
-Tokens and minutes are the limits: a session at its usage limit stops, and a
-small ask that takes many minutes has failed the user.
+Tokens and minutes are the limits: a small ask taking many minutes failed.
 | The ask | Who | Checks |
 |---|---|---|
-| A note, doc, lesson or brain edit | Coordinator | None beyond reading it back; push, don't wait on CI or deploys |
+| A note, doc, lesson or brain edit | Coordinator | None beyond reading it back; push, don't wait on deploys |
 | Small (one area, a few files, no new screen): copy, a banner, a switch, a fix with a known cause | Coordinator | Touched tests, one full run before the push, one screenshot if visible; `code-review` skill on the diff |
 | Bigger (several files or areas, new behavior) | `builder`, then `reviewer` while the coordinator runs the test-gate release pass | As `test-gate` sizes them |
 | Large or risky (new screens, sign-in, payments, rules) | `builder`, `reviewer`, `tester` release pass | Full release pass |
 | A bug with an unknown cause | `investigator`, then `builder` | Its failing test, then as above |
 | An open look | `ux` → the user picks → `ux` writes `spec.md` → `builder` | Finish reviewer when installed |
+| Ads, posts, launch copy | `marketing`; the user approves before anything goes out | Its review |
 
 - **One change per agent, branch and pull request.** Two unrelated asks are
   two briefs, so each ships the moment it passes.
@@ -54,17 +55,16 @@ small ask that takes many minutes has failed the user.
   `model: opus` for large or risky steps (sign-in, payments, rules) or a bug
   a first pass missed, `fable` only after Opus failed, `haiku` for lookups. Each spawn pays its whole
   start-up context again: fewer, fuller briefs.
-- **Don't wait, don't poll.** Wait for the agent or task notification. After a
-  push, wait for CI only when a merge or the next step needs it, and check it
-  once when it should be done; never sit on a deploy the user doesn't need
+- **Don't wait, don't poll.** Wait for the agent or task notification. Checks run
+  in the session (GitHub Actions don't run on their own); never sit on a deploy the user doesn't need
   live right now. The user's change ships before brain PRs, notebooks or wrap-up.
 - **At most 4 agents at once.**
 
 ## The task list
-The coordinator keeps one list per project (`docs/NEXT.md` or the project's
-own) so nothing slips: every request goes on it when it arrives, with who
-has it, and is closed when it ships (or notes why it waits). Read it at
-session start and before saying what's left; a handoff is the list.
+The coordinator keeps one list per project (`docs/NEXT.md` or its own): every
+request goes on it when it arrives, with who has it, and closes when it
+ships (or notes why it waits). Read it at session start and before saying
+what's left; a handoff is the list.
 
 ## Briefs
 An agent sees only its brief: at most 15 lines. Three or more numbered parts
@@ -136,7 +136,7 @@ request, never inside a feature pull request.
 - **Gaps:** missing tools go in sssBrain's `knowledge/agents.md`.
 
 ## Only the coordinator
-Asks the user, approves design decisions, commits to shared branches, opens
+Asks the user, approves designs and campaigns, commits to shared branches, opens
 and merges pull requests, publishes, deploys, runs brain-sync, keeps metrics,
 and writes lessons, preferences and notebooks.
 

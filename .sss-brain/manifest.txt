@@ -4,6 +4,7 @@ brain-sync
 brain-update
 code-review
 debugging
+marketing
 new-project
 release-prep
 sss-lessons

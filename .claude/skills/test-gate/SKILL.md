@@ -20,10 +20,10 @@ fewest checks that can do that. Every check reports its command and result;
   this exact commit counts.
 - A check that can't run (missing SDK, tool or credential) is reported as
   BLOCKED with what's missing, never as passed.
-- **Actions out of minutes** (jobs not started: "payments have failed or your
-  spending limit needs to be increased"): don't wait or retry. Run the checks
-  here (Flutter: `flutter-on-demand.sh`), deploy from here or the owner's machine
-  via Remote Control (`firebase-cli-login-in-cloud-sessions.md`), merge on those.
+- **No GitHub Actions** (standards: workflows run only when someone asks, so
+  failed runs don't email the team). Run every check here (Flutter:
+  `flutter-on-demand.sh`), deploy from here or the owner's machine via Remote
+  Control (`firebase-cli-login-in-cloud-sessions.md`), merge on those.
 
 ## Size the pass
 Run what the diff can break, nothing more; sweeps (every route, theme and known
@@ -31,7 +31,7 @@ failure) are for large or risky releases and sweep requests. The project's map
 in the tester's notebook, `docs/agents/tester.md`, wins over this table.
 | The diff | Checks |
 |---|---|
-| Docs, notes, lessons, brain files | Read it back; no suite, no waiting on CI or deploys |
+| Docs, notes, lessons, brain files | Read it back; no suite, no waiting on deploys |
 | Copy, or one existing component (a banner, a switch) | Touched tests; full suite once; one screenshot of it |
 | A new or changed text color, or the surface behind text | The above, plus contrast for that color in both themes on its surfaces |
 | Layout or CSS class changes | The above, plus web-check at 320/390 on the routes that use it |
@@ -59,13 +59,10 @@ in the tester's notebook, `docs/agents/tester.md`, wins over this table.
    - A changed landing page: the Landing pages row below.
    - Changed motion: it honors `prefers-reduced-motion`.
 4. **Flutter** (no SDK in cloud sessions by default):
-   - **CI first.** Flutter repos run `flutter analyze` and `flutter test` on
-     every pull request (`.sss-brain/templates/flutter-ci.yml`). Push, open
-     the pull request, then read the result once:
-     `.claude/skills/test-gate/scripts/ci-checks.sh <owner/repo> <sha>`
-     (PASS / FAIL / PENDING / NONE). No Flutter CI is a finding.
-   - **In-session, only to loop on a failing test:**
-     `eval "$(.claude/skills/test-gate/scripts/flutter-on-demand.sh)"` (~45 s).
+   - **In-session:** `eval "$(.claude/skills/test-gate/scripts/flutter-on-demand.sh)"`
+     (~45 s), then `flutter analyze` and `flutter test`.
+   - Only when someone started a workflow by hand, read its result once:
+     `.claude/skills/test-gate/scripts/ci-checks.sh <owner/repo> <sha>`.
    - Before any store upload: the `release-prep` checklist.
 5. **Firebase:** rules tests in the emulator with real-size documents; functions unit tests.
 

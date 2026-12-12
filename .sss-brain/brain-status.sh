@@ -30,7 +30,7 @@ have="$(grep -oE 'commit `[0-9a-f]{7,40}`' "$dir/README.md" | head -1 | grep -oE
 [ -n "$have" ] || exit 0
 latest="${SSS_BRAIN_LATEST:-}"
 if [ -z "$latest" ]; then
-  latest="$(timeout 4 git ls-remote https://github.com/schroederssoftwaresolutionsllc/sssBrain.git refs/heads/main 2>/dev/null | cut -c1-40)"
+  latest="$(timeout 4 git ls-remote https://github.com/Schroeder-s-Software-Solutions-LLC/sssBrain.git refs/heads/main 2>/dev/null | cut -c1-40)"
 fi
 case "$latest" in [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*) ;; *) exit 0 ;; esac
 case "$latest" in "$have"*) exit 0 ;; esac

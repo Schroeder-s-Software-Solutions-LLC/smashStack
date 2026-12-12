@@ -1,11 +1,12 @@
-# Flutter checks on every pull request, so Claude sessions never need the
-# Flutter SDK installed: the tester reads these results (test-gate skill).
+# Flutter checks on GitHub, run only by hand (Actions tab or
+# `gh api -X POST repos/{owner}/{repo}/actions/workflows/flutter-ci.yml/dispatches -f ref=<branch>`).
+# Workflows never run on their own, so failed runs don't email the team
+# (standards); sessions run these checks locally (test-gate skill).
 # Copy to .github/workflows/flutter-ci.yml. Set FLUTTER_VERSION to the
 # version the app builds with, and APP_DIR if the app isn't at the repo root.
 name: Flutter CI
 
 on:
-  pull_request:
   workflow_dispatch:
 
 concurrency:

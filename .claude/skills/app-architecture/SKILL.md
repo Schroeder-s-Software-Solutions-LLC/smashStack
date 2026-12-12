@@ -17,7 +17,7 @@ functions/    Cloud Functions (TypeScript), test/unit and test/rules
 store/        store listings, privacy policy, terms, subscriptions, release scripts
 docs/         ARCHITECTURE.md (data model), DEPLOYMENT_CHECKLIST.md, TUTORIAL.md
 assets/       source/ (master art) and generated/ (icons, screenshots)
-.github/workflows/  ci.yml (PRs), deploy.yml (push to main), audit.yml (on demand)
+scripts/      check.sh and deploy.sh, run locally; .github/workflows/ manual only
 firebase.json, firestore.rules, firestore.indexes.json
 ```
 Small single-app repos can keep the Flutter app at the root; keep the rest.
