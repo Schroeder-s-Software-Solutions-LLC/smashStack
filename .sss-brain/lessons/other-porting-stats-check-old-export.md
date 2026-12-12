@@ -1,10 +1,10 @@
 ---
-title: When porting an app's stats, check the new numbers against the old app's own data export, and when a shared stat helper changes unit, update every caller and the label beside it.
+title: When porting stats, check the new numbers against the old app's own export, and when a stat helper changes unit, update every caller and its label.
 topic: other
 projects: [arenaCoachLab]
 updated: 2026-12-02
 ---
-**Problem:** The web rewrite of Arena Coach looked right on demo data but disagreed with the live app on real history. Deck records counted games, not matches (44–31 vs 32–22); formats followed the deck, not the event; deckless games were dropped. After `record()` switched to matches, five screens still labelled match numbers "games".
-**Fix:** Run the old app's export (CSV/JSON) through the new import code in a scratch test. Compare totals and per-entity records to the old app's own summaries. When a helper's unit changes, grep every caller and its label, and name the other unit clearly (`gameWinRate`).
-**Why:** Demo fixtures are shaped like the new code's assumptions (all Bo1, one format per deck), so unit and grouping mistakes only show up on real data. A helper's callers keep their old labels when its meaning changes.
-**Seen in:** arenaCoachLab PR #45 (`src/core/stats.ts`, `src/core/import/oldAppExport.ts`).
+**Problem:** The web rewrite matched demo data but not real history: records counted games, not matches; formats followed the deck, not the event; deckless games were dropped; screens kept "games" labels after `record()` switched to matches.
+**Fix:** Run the old app's export through the new importer in a scratch test and compare totals and per-deck and per-format counts with the old app's summaries. When a helper's unit changes, grep every caller (`record(`, `winRate(`) and the label beside it; name the other unit clearly (`gameWinRate`).
+**Why:** Demo fixtures match the new code's assumptions (Bo1, one format per deck), so unit and grouping mistakes show only on real data.
+**Seen in:** arenaCoachLab #45 (`stats.ts`, `oldAppExport.ts`).
