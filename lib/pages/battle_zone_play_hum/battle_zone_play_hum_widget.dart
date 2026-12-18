@@ -307,7 +307,7 @@ class _BattleZonePlayHumWidgetState extends State<BattleZonePlayHumWidget>
     );
   }
 
-  Widget _buildOverlayMessage(BuildContext context, String title, String subtitle, Color color, IconData icon, {required bool isLandscape}) {
+  Widget _buildOverlayMessage(BuildContext context, String title, String subtitle, Color color, FaIconData icon, {required bool isLandscape}) {
     return Container(
       padding: EdgeInsets.all(isLandscape ? 16 : 32),
       decoration: BoxDecoration(

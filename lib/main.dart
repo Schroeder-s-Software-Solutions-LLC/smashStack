@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
@@ -15,24 +17,33 @@ import 'services/ad_service.dart';
 import 'services/revenue_cat_service.dart';
 import 'services/audio_service.dart';
 
-void main() async {
+void main() {
+  // Everything runs inside a guarded zone so an error thrown during startup
+  // or later in an async callback is reported, not left to take the app down.
+  runZonedGuarded(_startApp, _reportZoneError);
+}
+
+Future<void> _startApp() async {
   WidgetsFlutterBinding.ensureInitialized();
   GoRouter.optionURLReflectsImperativeAPIs = true;
   usePathUrlStrategy();
 
-  await initFirebase();
+  final firebaseReady = await _safeInit('Firebase', initFirebase);
+  if (firebaseReady && !kIsWeb) {
+    _installCrashReporting();
+  }
 
-  await FlutterFlowTheme.initialize();
+  await _safeInit('Theme', FlutterFlowTheme.initialize);
 
   final appState = FFAppState(); // Initialize FFAppState
-  await appState.initializePersistedState();
+  await _safeInit('App state', appState.initializePersistedState);
 
   if (!kIsWeb) {
-    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-    await AdService().init();
-    await RevenueCatService().init();
+    // Not awaited: ads must never hold up the first frame.
+    unawaited(_safeInit('Ads', AdService().init));
+    await _safeInit('Purchases', RevenueCatService().init);
   }
-  await AudioService().init();
+  await _safeInit('Audio', AudioService().init);
 
   runApp(MultiProvider(
     providers: [
@@ -41,6 +52,61 @@ void main() async {
     ],
     child: MyApp(),
   ));
+}
+
+/// Runs one startup step. A failure is logged and reported, and startup
+/// carries on, so one broken service cannot leave the app stuck on the
+/// splash screen or crash it on launch.
+Future<bool> _safeInit(String name, Future<dynamic> Function() init) async {
+  try {
+    await init();
+    return true;
+  } catch (error, stack) {
+    debugPrint('Startup step "$name" failed: $error');
+    _recordNonFatal(error, stack, reason: 'startup: $name');
+    return false;
+  }
+}
+
+bool _crashReportingReady = false;
+
+void _installCrashReporting() {
+  _crashReportingReady = true;
+
+  // Framework errors (layout overflows, build exceptions) are reported to
+  // Crashlytics as non-fatal. Flutter recovers from them, so they are not
+  // crashes and must not be logged as such.
+  FlutterError.onError = (details) {
+    if (kDebugMode) FlutterError.presentError(details);
+    FirebaseCrashlytics.instance.recordFlutterError(details);
+  };
+
+  // Uncaught async errors from the engine: report and mark as handled.
+  PlatformDispatcher.instance.onError = (error, stack) {
+    _recordNonFatal(error, stack, reason: 'uncaught async error');
+    return true;
+  };
+
+  // In release builds, a widget that fails to build shows an empty space
+  // instead of the grey error box.
+  if (kReleaseMode) {
+    ErrorWidget.builder = (details) => const SizedBox.shrink();
+  }
+}
+
+void _reportZoneError(Object error, StackTrace stack) {
+  debugPrint('Uncaught error: $error');
+  _recordNonFatal(error, stack, reason: 'uncaught zone error');
+}
+
+void _recordNonFatal(Object error, StackTrace? stack, {String? reason}) {
+  if (!_crashReportingReady) return;
+  try {
+    FirebaseCrashlytics.instance
+        .recordError(error, stack, reason: reason, fatal: false);
+  } catch (_) {
+    // Reporting must never throw.
+  }
 }
 
 class MyApp extends StatefulWidget {

@@ -44,7 +44,10 @@ class _CardValueComponentWidgetState extends State<CardValueComponentWidget> {
 
   Widget _buildTypeIcon(String name, double iconSize) {
     final lowerName = name.toLowerCase();
-    IconData iconData;
+    // Material icons and Font Awesome icons are different types since
+    // font_awesome_flutter 11, so keep one of each.
+    IconData? iconData;
+    FaIconData? faIconData;
     Color iconColor;
 
     if (lowerName.contains('rest')) {
@@ -60,10 +63,10 @@ class _CardValueComponentWidgetState extends State<CardValueComponentWidget> {
       iconData = Icons.run_circle;
       iconColor = Colors.green;
     } else if (lowerName.contains('jab') || lowerName.contains('quick')) {
-      iconData = FontAwesomeIcons.handFist;
+      faIconData = FontAwesomeIcons.handFist;
       iconColor = Colors.orange;
     } else if (lowerName.contains('hook') || lowerName.contains('smash') || lowerName.contains('attack') || lowerName.contains('hit') || lowerName.contains('cross')) {
-      iconData = FontAwesomeIcons.handFist;
+      faIconData = FontAwesomeIcons.handFist;
       iconColor = Colors.redAccent;
     } else {
       iconData = Icons.style;
@@ -75,8 +78,8 @@ class _CardValueComponentWidgetState extends State<CardValueComponentWidget> {
       height: double.infinity,
       color: iconColor.withValues(alpha: 0.1),
       child: Center(
-        child: iconData.fontFamily?.contains('FontAwesome') == true
-            ? FaIcon(iconData, color: iconColor, size: iconSize)
+        child: faIconData != null
+            ? FaIcon(faIconData, color: iconColor, size: iconSize)
             : Icon(iconData, color: iconColor, size: iconSize),
       ),
     );
