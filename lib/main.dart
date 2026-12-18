@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
@@ -29,7 +31,9 @@ void main() async {
 
   if (!kIsWeb) {
     FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-    await AdService().init();
+    // Not awaited: the consent form waits on the user, and the app should
+    // start behind it rather than block on it.
+    unawaited(AdService().init());
     await RevenueCatService().init();
   }
   await AudioService().init();

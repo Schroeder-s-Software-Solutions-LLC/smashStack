@@ -5,6 +5,8 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/services/account_deletion_service.dart';
 import '/services/ad_config.dart';
+import '/services/ad_consent_service.dart';
+import '/services/ad_service.dart';
 import '/services/revenue_cat_service.dart';
 import '/index.dart';
 import 'package:flutter/foundation.dart';
@@ -28,6 +30,8 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
   late ProfilePageModel _model;
   final scaffoldKey = GlobalKey<ScaffoldState>();
   bool _isDeletingAccount = false;
+  final Future<bool> _privacyOptionsRequired =
+      AdConsentService.instance.isPrivacyOptionsRequired();
 
   @override
   void initState() {
@@ -185,6 +189,28 @@ class _ProfilePageWidgetState extends State<ProfilePageWidget> {
                           ),
                         ),
                       ),
+                      // Lets users change their ad consent choice. UMP says when
+                      // this entry point is required (e.g. EEA, UK, Switzerland).
+                      if (!kIsWeb && AdConfig.adsEnabled)
+                        FutureBuilder<bool>(
+                          future: _privacyOptionsRequired,
+                          builder: (context, snapshot) {
+                            if (snapshot.data != true) return SizedBox.shrink();
+                            return TextButton(
+                              onPressed: () async {
+                                await AdConsentService.instance.showPrivacyOptionsForm();
+                                await AdService().onConsentChanged();
+                              },
+                              child: Text(
+                                'Privacy Choices',
+                                style: TextStyle(
+                                  color: FlutterFlowTheme.of(context).secondaryText,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                       SizedBox(height: 4),
                       TextButton(
                         onPressed: _isDeletingAccount
