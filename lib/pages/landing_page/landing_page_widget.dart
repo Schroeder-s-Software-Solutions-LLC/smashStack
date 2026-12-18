@@ -81,8 +81,13 @@ class _LandingPageWidgetState extends State<LandingPageWidget> {
             mainAxisSize: MainAxisSize.max,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              AutoSizeText(
+              // Flexible so the title shrinks instead of overflowing the
+              // app bar on narrow phones or with large system fonts.
+              Flexible(
+                child: AutoSizeText(
                 'Smash Stack',
+                maxLines: 1,
+                minFontSize: 12,
                 style: FlutterFlowTheme.of(context).headlineMedium.override(
                       font: GoogleFonts.raleway(
                         fontWeight: FontWeight.bold,
@@ -96,6 +101,7 @@ class _LandingPageWidgetState extends State<LandingPageWidget> {
                       fontStyle:
                           FlutterFlowTheme.of(context).headlineMedium.fontStyle,
                     ),
+                ),
               ),
               if (Provider.of<RevenueCatService>(context).isPro)
                 Container(

@@ -335,7 +335,7 @@ class _BattleZonePlayCompWidgetState extends State<BattleZonePlayCompWidget>
     String title, 
     String subtitle, 
     Color color, 
-    IconData icon, 
+    FaIconData icon, 
     {required bool isLandscape}
   ) {
     return Container(
