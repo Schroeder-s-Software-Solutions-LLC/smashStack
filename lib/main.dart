@@ -39,7 +39,8 @@ Future<void> _startApp() async {
   await _safeInit('App state', appState.initializePersistedState);
 
   if (!kIsWeb) {
-    // Not awaited: ads must never hold up the first frame.
+    // Not awaited: the consent form waits on the user, and the app should
+    // start behind it rather than block on it.
     unawaited(_safeInit('Ads', AdService().init));
     await _safeInit('Purchases', RevenueCatService().init);
   }
